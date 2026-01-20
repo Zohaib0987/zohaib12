@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'reservation_screen.dart';
+import 'package:food_fusion/constants/colors.dart';
+
 
 class ReceiptScreen extends StatelessWidget {
   final String name;
@@ -24,13 +26,13 @@ class ReceiptScreen extends StatelessWidget {
     final formattedTime = time.format(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8E7),
+      backgroundColor: creamBackground,
       appBar: AppBar(
-        backgroundColor: Colors.orangeAccent,
+        backgroundColor: accentOrange,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           "Reservation Receipt 🧾",
-          style: TextStyle( color: Colors.black45,fontWeight: FontWeight.bold),
+          style: TextStyle(color: brownLight, fontWeight: FontWeight.bold),
         ),
       ),
       body: Padding(
@@ -43,9 +45,9 @@ class ReceiptScreen extends StatelessWidget {
               child: Text(
                 "Thank you for reserving with Food Fusion!",
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
-                  color: Colors.brown,
+                  color: brownDark,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -57,22 +59,26 @@ class ReceiptScreen extends StatelessWidget {
             infoRow("🕒 Time:", formattedTime),
             infoRow("👥 Guests:", "$guests"),
             const SizedBox(height: 50),
+
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.orangeAccent,
+                backgroundColor: accentOrange,
                 minimumSize: const Size(double.infinity, 50),
               ),
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text("🔙 Back to Reservation",
-                style: TextStyle(color: Colors.black45,),
+              child: Text(
+                "🔙 Back to Reservation",
+                style: TextStyle(color: brownDark),
               ),
             ),
+
             const SizedBox(height: 15),
+
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.orangeAccent,
+                backgroundColor: accentOrange,
                 minimumSize: const Size(double.infinity, 50),
               ),
               onPressed: () {
@@ -81,8 +87,10 @@ class ReceiptScreen extends StatelessWidget {
                   MaterialPageRoute(builder: (_) => const ReservationScreen()),
                 );
               },
-              child: const Text("🆕 Make Another Reservation",
-              style: TextStyle(color: Colors.black45,),),
+              child: Text(
+                "🆕 Make Another Reservation",
+                style: TextStyle(color: brownDark),
+              ),
             ),
           ],
         ),
@@ -96,15 +104,22 @@ class ReceiptScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title,
-              style: const TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF4B2E05),
-                  fontWeight: FontWeight.bold)),
+          Text(
+            title,
+            style: TextStyle(
+                fontSize: 16,
+                color: brownDark,
+                fontWeight: FontWeight.bold),
+          ),
           Flexible(
-            child: Text(value,
-                textAlign: TextAlign.right,
-                style: const TextStyle(fontSize: 16, color: Colors.brown)),
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: 16,
+                color: textBrown,
+              ),
+            ),
           ),
         ],
       ),

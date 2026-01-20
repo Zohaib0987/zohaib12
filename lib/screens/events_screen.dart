@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:animate_do/animate_do.dart';
+import 'package:food_fusion/constants/colors.dart';
 
 class EventsScreen extends StatelessWidget {
   const EventsScreen({super.key});
@@ -40,7 +41,7 @@ class EventsScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8E7),
+      backgroundColor: creamBackground,
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -54,18 +55,18 @@ class EventsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Colors.orange.shade700,
+                    color: primaryOrange,
                     letterSpacing: 1,
                   ),
                 ),
               ),
               const SizedBox(height: 10),
-              const Center(
+              Center(
                 child: Text(
                   "Join us for exciting nights filled with fun, food, and entertainment!",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Color(0xFF4B2E05),
+                    color: textBrown,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -84,12 +85,12 @@ class EventsScreen extends StatelessWidget {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: Colors.orange.withOpacity(0.2),
+                          color: primaryOrange,
                           width: 1.2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.orange.withOpacity(0.15),
+                            color: shadowOrange,
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           ),
@@ -108,9 +109,9 @@ class EventsScreen extends StatelessWidget {
                               errorBuilder: (context, error, stackTrace) {
                                 return Container(
                                   height: 180,
-                                  color: Colors.orange.shade50,
+                                  color: accentOrange,
                                   child: const Center(
-                                    child: Icon(Icons.broken_image, color: Colors.orange, size: 40),
+                                    child: Icon(Icons.broken_image, color: primaryOrange, size: 40),
                                   ),
                                 );
                               },
@@ -123,8 +124,8 @@ class EventsScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   event['title']!,
-                                  style: const TextStyle(
-                                    color: Color(0xFF4B2E05),
+                                  style: TextStyle(
+                                    color: textBrown,
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -132,16 +133,16 @@ class EventsScreen extends StatelessWidget {
                                 const SizedBox(height: 6),
                                 Text(
                                   event['date']!,
-                                  style: const TextStyle(
-                                    color: Color(0xFFE38B29),
+                                  style: TextStyle(
+                                    color: primaryOrange,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                                 const SizedBox(height: 10),
                                 Text(
                                   event['description']!,
-                                  style: const TextStyle(
-                                    color: Colors.black87,
+                                  style: TextStyle(
+                                    color: brownLight,
                                     height: 1.4,
                                     fontSize: 14,
                                   ),
@@ -151,7 +152,7 @@ class EventsScreen extends StatelessWidget {
                                   child: ElevatedButton.icon(
                                     onPressed: () {},
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFFFF9800),
+                                      backgroundColor: primaryOrange,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(30),
                                       ),

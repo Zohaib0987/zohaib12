@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_fusion/constants/colors.dart';
 
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});
@@ -15,9 +16,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   void submitFeedback() {
     if (nameController.text.isEmpty || feedbackController.text.isEmpty || rating == 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please fill all fields and give a rating ⭐"),
-          backgroundColor: Colors.redAccent,
+        SnackBar(
+          content: const Text("Please fill all fields and give a rating ⭐"),
+          backgroundColor: primaryRed,
         ),
       );
       return;
@@ -27,9 +28,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       SnackBar(
         content: Text(
             "Thank you ${nameController.text}! Your feedback has been submitted successfully 💬"),
-        backgroundColor: Colors.green,
+        backgroundColor: accentOrange,
       ),
     );
+
     nameController.clear();
     feedbackController.clear();
     setState(() => rating = 0);
@@ -38,15 +40,17 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8E7),
+      backgroundColor: creamBackground,
+
       appBar: AppBar(
-        backgroundColor: Colors.orangeAccent,
+        backgroundColor: primaryOrange,
         centerTitle: true,
         title: const Text(
           "Feedback 📝",
-          style: TextStyle( color: Colors.black45,fontWeight: FontWeight.bold),
+          style: TextStyle(color: textBrown, fontWeight: FontWeight.bold),
         ),
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: ListView(
@@ -56,46 +60,54 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               "We’d love to hear from you!",
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.brown,
+                color: textBrown,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             const SizedBox(height: 30),
+
             TextField(
               controller: nameController,
               decoration: InputDecoration(
                 labelText: "Your Name",
-                prefixIcon: const Icon(Icons.person, color: Colors.orangeAccent),
+                prefixIcon: const Icon(Icons.person, color: primaryOrange),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: creamBackground,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
               ),
             ),
+
             const SizedBox(height: 20),
+
             const Text(
               "Your Rating:",
               style: TextStyle(
-                color: Color(0xFF4B2E05),
+                color: brownDark,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
             ),
+
             const SizedBox(height: 10),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(5, (index) {
                 return IconButton(
                   icon: Icon(
                     index < rating ? Icons.star : Icons.star_border,
-                    color: Colors.orangeAccent,
+                    color: primaryOrange,
                     size: 30,
                   ),
                   onPressed: () => setState(() => rating = index + 1),
                 );
               }),
             ),
+
             const SizedBox(height: 20),
+
             TextField(
               controller: feedbackController,
               maxLines: 5,
@@ -103,21 +115,23 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 labelText: "Write your feedback here...",
                 alignLabelWithHint: true,
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: creamBackground,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
               ),
             ),
+
             const SizedBox(height: 30),
+
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.orangeAccent,
+                backgroundColor: primaryOrange,
                 minimumSize: const Size(double.infinity, 50),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
               ),
               onPressed: submitFeedback,
               child: const Text(
                 "Submit Feedback ✅",
-                style: TextStyle( color: Colors.black45,fontSize: 17, fontWeight: FontWeight.bold),
+                style: TextStyle(color: textBrown, fontSize: 17, fontWeight: FontWeight.bold),
               ),
             ),
           ],

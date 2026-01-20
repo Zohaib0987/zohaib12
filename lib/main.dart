@@ -8,6 +8,7 @@ import 'package:food_fusion/screens/reservation_screen.dart';
 import 'package:food_fusion/screens/receipt_screen.dart';
 import 'package:food_fusion/screens/feedback_screen.dart';
 import 'package:food_fusion/widgets/navbar.dart';
+import 'package:food_fusion/constants/colors.dart';
 
 void main() {
   runApp(const FoodFusionApp());
@@ -23,7 +24,6 @@ class FoodFusionApp extends StatefulWidget {
 class _FoodFusionAppState extends State<FoodFusionApp> {
   int _selectedIndex = 0;
 
-  // Central cart state
   final List<Map<String, String>> _cartItems = [];
 
   void _onTabSelected(int index) {
@@ -55,7 +55,7 @@ class _FoodFusionAppState extends State<FoodFusionApp> {
         onRemoveAt: _removeFromCartAt,
         onCheckout: () {
           _clearCart();
-          setState(() => _selectedIndex = 4); // Go to Pickup tab after checkout
+          setState(() => _selectedIndex = 4);
         },
       ),
       PickupScreen(orderItems: _cartItems),
@@ -73,15 +73,22 @@ class _FoodFusionAppState extends State<FoodFusionApp> {
     return MaterialApp(
       title: 'Food Fusion',
       debugShowCheckedModeBanner: false,
+
       theme: ThemeData(
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: const Color(0xFFFFF8E7),
-        primaryColor: Colors.orange,
-        colorScheme: const ColorScheme.light(
-          primary: Colors.orange,
-          secondary: Colors.deepOrangeAccent,
+        useMaterial3: true,
+        scaffoldBackgroundColor: creamBackground,
+        primaryColor: primaryOrange,
+
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: primaryOrange,
+          primary: primaryOrange,
+          secondary: accentOrange,
+          surface: creamBackground,
+          error: brownDark,
+          brightness: Brightness.light,
         ),
       ),
+
       home: Scaffold(
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(80),
